@@ -1,472 +1,140 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <title>Campo Play Studio</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta
-    name="description"
-    content="Campo Play Studio es un estudio indie de Barcelona especializado en juegos móviles casual e hiper‑casual, accesibles y pensados para partidas rápidas y divertidas."
-  />
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campo Play Studio · Juegos móviles casuales</title>
+  <meta name="description" content="Campo Play Studio, estudio indie de Barcelona. Juegos móviles casuales para partidas rápidas y divertidas: NexoLetras, Kawaii Cube Color Sort y Dogdoku.">
+  <meta name="theme-color" content="#1E293B">
+  <link rel="icon" href="logo_campo_play_icon.svg" type="image/svg+xml">
   <style>
     :root {
-      --blue-pastel: #6B9AC4;
-      --orange-pastel: #FFB380;
-      --green-pastel: #88D8B7;
-      --lavender-pastel: #C7B8E0;
-      --grey-light: #F7F9FB;
-      --grey-text: #3A4A5A;
+      --navy: #1E293B; --blue: #6B9AC4; --orange: #FFB380; --green: #88D8B7;
+      --bg: #FFF9F4; --card: #FFFFFF; --text: #334155; --head: #1E293B; --link: #2F628F;
     }
-
-    * {
-      box-sizing: border-box;
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #131B29; --card: #1E293B; --text: #CBD5E1; --head: #F8FAFC; --link: #9CC4E6; }
     }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card, .btn { transition: none !important; } }
+    body { margin: 0; font: 1rem/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+    a { color: var(--link); }
+    a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
 
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--grey-light);
-      color: var(--grey-text);
-      line-height: 1.6;
-    }
+    header { background: var(--navy); color: #fff; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding-top: .75rem; padding-bottom: .75rem; }
+    nav a { color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; font-weight: 600; }
+    nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
 
-    header {
-      background: var(--blue-pastel);
-      color: #fff;
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-    }
+    .hero { display: flex; align-items: center; gap: 2.5rem; padding-top: 3rem; padding-bottom: 4rem; }
+    .hero img { width: clamp(120px, 24vw, 220px); height: auto; }
+    h1 { margin: 0; font-size: clamp(2.4rem, 7vw, 4.2rem); line-height: 1.05; letter-spacing: -.02em; }
+    h1 span { display: block; color: var(--green); }
+    .hero p { max-width: 34rem; font-size: 1.15rem; color: #CBD5E1; }
 
-    .logo-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 1rem;
-      justify-content: center;
-      margin-bottom: 1rem;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.4rem; border-radius: 999px; background: var(--orange); color: var(--navy); font-weight: 700; text-decoration: none; transition: transform .15s; }
+    .btn:hover { transform: translateY(-2px); }
 
-    .logo-badge {
-      background: #FFFFFF;
-      border-radius: 16px;
-      padding: 8px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
+    section { padding-top: 3.5rem; }
+    h2 { margin: 0 0 .5rem; color: var(--head); font-size: 1.9rem; }
+    h3 { margin: 0; color: var(--head); font-size: 1.2rem; line-height: 1.3; }
 
-    .logo {
-      width: 140px;
-      height: auto;
-      flex-shrink: 0;
-    }
+    .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.5rem; margin-top: 1.75rem; }
+    .card { display: flex; flex-direction: column; align-items: flex-start; background: var(--card); border-radius: 20px; padding: 1.5rem; border-top: 6px solid var(--accent); box-shadow: 0 6px 24px rgba(15, 23, 42, .09); transition: transform .15s; }
+    .card:hover { transform: translateY(-4px); }
+    .card img { width: 96px; height: 96px; border-radius: 22px; margin-bottom: 1rem; }
+    .tag { margin: .25rem 0 0; font-size: .875rem; font-weight: 600; opacity: .8; }
+    .card .btn { margin-top: auto; }
 
-    .title h1 {
-      margin: 0;
-      font-size: 2.2rem;
-    }
+    .panel { background: var(--card); border-radius: 20px; padding: 1.75rem; box-shadow: 0 6px 24px rgba(15, 23, 42, .07); }
+    footer { margin-top: 4rem; background: var(--navy); color: #CBD5E1; text-align: center; padding: 1.75rem 1rem; }
+    footer a { color: #fff; display: inline-block; padding: .75rem; }
 
-    .title p {
-      margin: 0.4rem 0 0;
-      font-size: 1.05rem;
-    }
-
-    main {
-      max-width: 960px;
-      margin: 2rem auto;
-      padding: 0 1.5rem 3rem;
-    }
-
-    section {
-      margin-bottom: 2.5rem;
-      background: #fff;
-      padding: 1.5rem;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    }
-
-    section h2 {
-      margin-top: 0;
-      margin-bottom: 0.75rem;
-      color: #1F3864;
-      font-size: 1.4rem;
-    }
-
-    footer {
-      text-align: center;
-      padding: 1.5rem;
-      font-size: 0.9rem;
-      color: var(--blue-pastel);
-    }
-
-    a {
-      color: var(--blue-pastel);
-    }
-
-    .social {
-      margin-top: 0.75rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-size: 0.95rem;
-    }
-
-    .social-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      overflow: hidden;
-      background: transparent;
-      box-shadow: none;
-      padding: 0;
-    }
-
-    .social-img {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    /* Sección de juegos */
-    .game-list {
-      margin-top: 1.5rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .game-card {
-      display: flex;
-      flex-direction: column;
-      background: #FFFFFF;
-      border-radius: 16px;
-      padding: 1.25rem;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
-      border: 1px solid rgba(31, 56, 100, 0.08);
-    }
-
-    .game-title {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .game-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
-      background: var(--lavender-pastel);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .game-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .game-title h3 {
-      margin: 0;
-      font-size: 1.1rem;
-      color: #1F3864;
-    }
-
-    .game-meta {
-      font-size: 0.9rem;
-      color: #6B7A8A;
-      margin-bottom: 0.5rem;
-    }
-
-    .game-description {
-      font-size: 0.95rem;
-      margin: 0 0 0.75rem;
-    }
-
-    .game-features {
-      margin: 0 0 1rem;
-      padding-left: 1.25rem;
-      font-size: 0.9rem;
-    }
-
-    .game-features li {
-      margin-bottom: 0.25rem;
-    }
-
-    .game-actions {
-      margin-top: auto;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.55rem 1.1rem;
-      background: var(--orange-pastel);
-      color: #3A4A5A;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
-    }
-
-    .btn:hover {
-      filter: brightness(1.05);
-    }
-
-    @media (max-width: 600px) {
-      header {
-        padding: 2rem 1rem;
-      }
-
-      .logo-wrap {
-        flex-direction: column;
-        gap: 0.75rem;
-      }
-
-      .logo {
-        width: 170px;
-      }
-
-      .title h1 {
-        font-size: 1.9rem;
-      }
-
-      section {
-        padding: 1.25rem;
-      }
+    @media (max-width: 640px) {
+      .hero { flex-direction: column; text-align: center; gap: 1.5rem; padding-top: 1.5rem; }
+      nav { justify-content: center; }
     }
   </style>
 </head>
-
 <body>
   <header>
-    <div class="logo-wrap">
-      <div class="logo-badge">
-        <img
-          src="logo_campo_play_icon.svg"
-          alt="Logo Campo Play Studio"
-          class="logo"
-        />
-      </div>
-
-      <div class="title">
-        <h1>Campo Play Studio</h1>
-        <p>Estudio especializado en juegos móviles casual e hiper‑casual.</p>
+    <nav class="wrap" aria-label="Principal">
+      <a href="#"><img src="logo_campo_play_icon.svg" alt="" width="32" height="32">Campo Play Studio</a>
+      <ul>
+        <li><a href="#juegos">Juegos</a></li>
+        <li><a href="#sobre">El estudio</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="wrap hero">
+      <img src="logo_campo_play_icon.svg" alt="Logo de Campo Play Studio" width="220" height="220">
+      <div>
+        <h1>Campo Play <span>Studio</span></h1>
+        <p>Juegos móviles casuales, pensados para partidas rápidas y divertidas en cualquier momento.</p>
+        <a class="btn" href="#juegos">Ver los juegos</a>
       </div>
     </div>
   </header>
 
-  <main>
-    <section id="sobre">
-      <h2>Sobre Campo Play Studio</h2>
-
-      <p>
-        Campo Play Studio es un estudio independiente de videojuegos móviles con base en Barcelona.
-        El estudio se especializa en juegos casual e hiper‑casual, fáciles de entender desde el primer segundo
-        y perfectos para sesiones cortas: en el transporte, entre tareas o en cualquier rato libre.
-      </p>
-
-      <p>
-        El enfoque de Campo Play Studio combina diseño simple, mecánicas claras y una monetización basada
-        en anuncios respetuosa con el jugador, sin modelos pay‑to‑win. El objetivo del estudio es ofrecer
-        experiencias móviles divertidas, accesibles y cuidadas, construidas de forma iterativa por un desarrollador indie.
-      </p>
-    </section>
-
+  <main class="wrap">
     <section id="juegos">
-      <h2>Juegos</h2>
+      <h2>Nuestros juegos</h2>
+      <p>Gratis para Android, con anuncios y compras opcionales dentro de la aplicación.</p>
 
-      <p>
-        Descubre los juegos de Campo Play Studio: experiencias casual y cozy para Android,
-        pensadas para partidas rápidas, relajantes y divertidas.
-      </p>
-
-      <div class="game-list">
-        <article class="game-card">
-          <div class="game-title">
-            <div class="game-icon">
-              <img
-                src="dogdoku-icon.png"
-                alt="Icono de Dogdoku: Puzzle canino"
-              />
-            </div>
-
-            <div>
-              <h3>Dogdoku: Puzzle canino</h3>
-              <div class="game-meta">
-                Puzzle lógico · Android · Gratuito
-              </div>
-            </div>
-          </div>
-
-          <p class="game-description">
-            Coloca un perro en cada región del tablero sin repetir en la misma fila ni columna,
-            y sin que se toquen en diagonal. Una experiencia de lógica cozy protagonizada por perros kawaii.
-          </p>
-
-          <ul class="game-features">
-            <li>Varios niveles y dificultades.</li>
-            <li>Perros kawaii de distintas razas.</li>
-            <li>Puzzles relajados para jugar en sesiones cortas.</li>
-          </ul>
-
-          <div class="game-actions">
-            <a
-              href="https://play.google.com/store/apps/details?id=com.dogdoku"
-              class="btn"
-              target="_blank"
-              rel="noopener"
-            >
-              Descargar en Google Play
-            </a>
-          </div>
+      <div class="games">
+        <article class="card" style="--accent: var(--blue)">
+          <img src="https://play-lh.googleusercontent.com/MzpAvbKD_iPtxct5k3rq3a7ITT1MHisgLh8Ngdbok9_GBxKXTrQsnBAIbxBOCCIwhKAfbS4-xxLxJXf4wSEqw0o=s256-rw" alt="Icono de NexoLetras" width="96" height="96">
+          <h3>NexoLetras en español</h3>
+          <p class="tag">Palabras</p>
+          <p>Descubre la palabra que relaciona las cuatro imágenes de cada nivel. Observa las pistas, forma la respuesta con las letras disponibles y pon a prueba tu ingenio.</p>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.campoplaystudio.nexoletras" target="_blank" rel="noopener" aria-label="NexoLetras en Google Play">Ver en Google Play</a>
         </article>
 
-        <article class="game-card">
-          <div class="game-title">
-            <div class="game-icon">
-              <img
-                src="block-blast-icon.png"
-                alt="Icono de Block Blast: Cozy Fusion"
-              />
-            </div>
-
-            <div>
-              <h3>Block Blast: Cozy Fusion</h3>
-              <div class="game-meta">
-                Puzzle de bloques · Android · Gratuito
-              </div>
-            </div>
-          </div>
-
-          <p class="game-description">
-            Coloca bloques de colores, completa líneas y consigue la mejor puntuación posible.
-            Un puzzle clásico con un estilo cozy, visualmente agradable y fácil de disfrutar.
-          </p>
-
-          <ul class="game-features">
-            <li>Mecánica de bloques fácil de aprender.</li>
-            <li>Partidas rápidas y adictivas.</li>
-            <li>Estilo visual cozy y relajado.</li>
-          </ul>
-
-          <div class="game-actions">
-            <a
-              href="https://play.google.com/store/apps/details?id=com.campoplaystudio.blockblastcozyfusion"
-              class="btn"
-              target="_blank"
-              rel="noopener"
-            >
-              Descargar en Google Play
-            </a>
-          </div>
+        <article class="card" style="--accent: var(--orange)">
+          <img src="https://play-lh.googleusercontent.com/5xviVIArhT82HOsGmhvbi4TDa47Em1sWgBI5PCuabQq5RV068Pk3p2VxQxmVCKetD2rkuNoZDbVtOVObRhLu4g=s256-rw" alt="Icono de Kawaii Cube Color Sort" width="96" height="96">
+          <h3>Kawaii Cube Color Sort</h3>
+          <p class="tag">Casual</p>
+          <p>Ordena cubos kawaii en tubos hasta que cada uno tenga un solo color. Niveles progresivos, más de 20 packs visuales, modo claro y oscuro, en español e inglés.</p>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.campoplaystudio.kawaiicubecolorsort" target="_blank" rel="noopener" aria-label="Kawaii Cube Color Sort en Google Play">Ver en Google Play</a>
         </article>
 
-        <article class="game-card">
-          <div class="game-title">
-            <div class="game-icon">
-              <img
-                src="kawaii-cube-icon.png"
-                alt="Icono de Kawaii Cube Color Sort"
-              />
-            </div>
-
-            <div>
-              <h3>Kawaii Cube Color Sort</h3>
-              <div class="game-meta">
-                Puzzle de clasificación · Android · Gratuito
-              </div>
-            </div>
-          </div>
-
-          <p class="game-description">
-            Ordena los cubos por color y completa cada nivel con calma y estrategia.
-            Un juego de clasificación colorido, adorable y perfecto para desconectar.
-          </p>
-
-          <ul class="game-features">
-            <li>Clasificación de cubos por colores.</li>
-            <li>Niveles progresivos y relajantes.</li>
-            <li>Diseño kawaii y colores pastel.</li>
-          </ul>
-
-          <div class="game-actions">
-            <a
-              href="https://play.google.com/store/apps/details?id=com.campoplaystudio.kawaiicubecolorsort"
-              class="btn"
-              target="_blank"
-              rel="noopener"
-            >
-              Descargar en Google Play
-            </a>
-          </div>
+        <article class="card" style="--accent: var(--green)">
+          <img src="https://play-lh.googleusercontent.com/-cMdLGSiEmm08Jgjf2xNUWMldZnrvZHUINegQN_kb9G5Ka-J6vH6WtYwV2OSvBHwsXToLUbPhpyWFUiIltbMXw=s256-rw" alt="Icono de Dogdoku" width="96" height="96">
+          <h3>Dogdoku: Puzzle canino</h3>
+          <p class="tag">Puzle</p>
+          <p>Un rompecabezas de lógica para pensar con calma, con perros kawaii de distintas razas, tres dificultades y hasta tres estrellas por nivel.</p>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.dogdoku" target="_blank" rel="noopener" aria-label="Dogdoku en Google Play">Ver en Google Play</a>
         </article>
       </div>
+    </section>
+
+    <section id="sobre">
+      <h2>El estudio</h2>
+      <p>Campo Play Studio es un estudio independiente de videojuegos móviles con base en Barcelona, especializado en juegos casuales: fáciles de entender desde el primer segundo y perfectos para el transporte, entre tareas o en cualquier rato libre.</p>
+      <p>Diseño simple, mecánicas claras y experiencias accesibles y cuidadas, construidas de forma iterativa por un desarrollador indie.</p>
     </section>
 
     <section id="contacto">
       <h2>Contacto</h2>
-
-      <p>
-        Para cualquier consulta o propuesta, puedes contactar con el estudio en:<br />
-        <strong>
-          <a href="mailto:campoplaystudio@outlook.es">
-            campoplaystudio@outlook.es
-          </a>
-        </strong>
-      </p>
-
-      <div class="social">
-        <span>Redes sociales:</span>
-
-        <a
-          href="https://www.instagram.com/campoplaystudio"
-          target="_blank"
-          rel="noopener"
-          class="social-icon"
-        >
-          <img
-            src="instagram_logo.svg"
-            alt="Instagram Campo Play Studio"
-            class="social-img"
-          />
-        </a>
-      </div>
+      <p>Para cualquier consulta o propuesta: <a href="mailto:campoplaystudio@outlook.es">campoplaystudio@outlook.es</a></p>
+      <p><a href="https://www.instagram.com/campoplaystudio" target="_blank" rel="noopener">Instagram @campoplaystudio</a></p>
     </section>
 
     <section id="privacidad">
-      <h2>Política de privacidad</h2>
-
-      <p>
-        Campo Play Studio desarrolla y publica juegos móviles que pueden utilizar servicios de terceros,
-        como Google AdMob y Firebase, para mostrar anuncios y obtener estadísticas anónimas de uso.
-      </p>
-
-      <p>
-        Los datos recogidos a través de estos servicios se utilizan de forma agregada para mejorar la calidad
-        y la estabilidad de los juegos, así como para analizar métricas de uso básicas. Campo Play Studio no
-        recopila directamente información personal identificable dentro de sus juegos, salvo que se indique
-        explícitamente en funcionalidades futuras.
-      </p>
-
-      <p>
-        Para cualquier cuestión relacionada con la privacidad, puedes escribir a
-        <strong>
-          <a href="mailto:campoplaystudio@outlook.es">
-            campoplaystudio@outlook.es
-          </a>
-        </strong>.
-      </p>
+      <div class="panel">
+        <h2>Política de privacidad</h2>
+        <p>Campo Play Studio desarrolla y publica juegos móviles que pueden utilizar servicios de terceros, como Google AdMob y Firebase, para mostrar anuncios y obtener estadísticas anónimas de uso.</p>
+        <p>Los datos recogidos a través de estos servicios se utilizan de forma agregada para mejorar la calidad y la estabilidad de los juegos, así como para analizar métricas de uso básicas. Campo Play Studio no recopila directamente información personal identificable dentro de sus juegos, salvo que se indique explícitamente en funcionalidades futuras.</p>
+        <p>Para cualquier cuestión relacionada con la privacidad, puedes escribir a <a href="mailto:campoplaystudio@outlook.es">campoplaystudio@outlook.es</a>.</p>
+      </div>
     </section>
   </main>
 
   <footer>
-    &copy; Campo Play Studio
+    © Campo Play Studio<br>
+    <a href="#privacidad">Política de privacidad</a>
   </footer>
 </body>
 </html>
